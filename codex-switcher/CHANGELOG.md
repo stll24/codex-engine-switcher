@@ -2,6 +2,13 @@
 
 本文件记录 Codex 引擎切换器从首个可用桌面版本开始的主要变化。3.0.2–3.4.0 根据归档 App、旧版源码和本地开发记录整理；3.4.1 起同时有完整测试与构建记录。
 
+## 3.6.0（build 14）— 2026-08-03
+
+- 构建同时生成 Apple Silicon `arm64` 与 Intel `x86_64` 可执行文件，并合并为 Universal 2 App。
+- 增加 `package-release.sh`，一条命令完成测试、双架构构建、签名、ZIP 打包和 SHA-256 校验。
+- README 增加 GitHub Releases 下载、首次打开和每位用户独立配置 API Key 的说明。
+- 最低系统版本保持 macOS 13；无 Developer ID 的公开包继续使用临时签名。
+
 ## 3.5.1（build 13）— 2026-08-03
 
 - 恢复列表同时显示新版 `*-config.toml` 与旧版 `*.toml`，旧恢复点不再从界面消失。

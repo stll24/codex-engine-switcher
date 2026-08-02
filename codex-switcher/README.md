@@ -2,6 +2,16 @@
 
 完整版本变化见 [CHANGELOG.md](CHANGELOG.md)。
 
+## 下载与安装
+
+从 [GitHub Releases](https://github.com/stll24/codex-engine-switcher/releases/latest) 下载 `macOS-Universal.zip`：
+
+1. 解压后把“Codex 双引擎切换器.app”拖入“应用程序”。
+2. 首次启动时在 Finder 中右键应用，选择“打开”。
+3. 在切换器内填写你自己的 DeepSeek API Key。
+
+通用版本同时支持 Apple Silicon 与 Intel Mac，最低系统版本为 macOS 13。当前发布包使用临时签名；由于没有 Apple Developer ID 公证，首次打开时 macOS 会显示来源提示。
+
 原生 macOS 小工具，在同一份最新 `config.toml` 上只更新引擎字段，让同一个官方 Codex 桌面端在 OpenAI/GPT、DeepSeek V4 Flash 与 DeepSeek V4 Pro 之间切换。
 
 - OpenAI 的 `auth.json` 与任务历史保持不动。
@@ -33,6 +43,12 @@ sh build.sh
 ```
 
 产物在 `build/Codex 双引擎切换器.app`（adhoc 签名，仅供本机使用）。
+
+构建并生成可发布的 Universal 2 ZIP 与 SHA-256：
+
+```sh
+sh package-release.sh
+```
 
 单独运行配置核心自测：
 
