@@ -1,0 +1,58 @@
+#!/bin/sh
+set -eu
+
+PROJECT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+BUILD_DIR="$PROJECT_DIR/build"
+APP_DIR="$BUILD_DIR/Codex 双引擎切换器.app"
+CONTENTS="$APP_DIR/Contents"
+MACOS="$CONTENTS/MacOS"
+RESOURCES="$CONTENTS/Resources"
+
+APP_NAME="CodexEngineSwitcher"
+BUNDLE_ID="local.codex.dual-switcher"
+VERSION="3.5.1"
+BUILD_NUMBER="13"
+
+echo "==> 运行核心自测"
+sh "$PROJECT_DIR/Tests/run-core-tests.sh"
+
+echo "==> 清理旧构建"
+rm -rf "$APP_DIR"
+mkdir -p "$MACOS" "$RESOURCES"
+
+echo "==> 编译（swiftc：主程序 + SwitcherCore.swift）"
+xcrun swiftc \
+  "$PROJECT_DIR/CodexEngineSwitcher.swift" \
+  "$PROJECT_DIR/Core/SwitcherCore.swift" \
+  -parse-as-library \
+  -target arm64-apple-macos13.0 \
+  -O \
+  -framework SwiftUI \
+  -framework AppKit \
+  -o "$MACOS/$APP_NAME"
+
+echo "==> 复制资源"
+cp "$PROJECT_DIR/Info.plist" "$CONTENTS/Info.plist"
+cp "$PROJECT_DIR/models.deepseek.json" "$RESOURCES/models.deepseek.json"
+
+if [ ! -f "$RESOURCES/AppIcon.icns" ]; then
+  echo "==> 生成 AppIcon.icns"
+  iconutil -c icns "$PROJECT_DIR/Assets/AppIcon.iconset" -o "$RESOURCES/AppIcon.icns"
+fi
+
+echo "==> 写入版本与 Bundle ID"
+/usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString $VERSION" "$CONTENTS/Info.plist"
+/usr/libexec/PlistBuddy -c "Set :CFBundleVersion $BUILD_NUMBER" "$CONTENTS/Info.plist"
+/usr/libexec/PlistBuddy -c "Set :CFBundleIdentifier $BUNDLE_ID" "$CONTENTS/Info.plist"
+
+echo "==> adhoc 签名"
+codesign --force --sign - "$APP_DIR"
+
+echo "==> 校验"
+plutil -lint "$CONTENTS/Info.plist" >/dev/null
+codesign --verify --deep --strict "$APP_DIR"
+test -x "$MACOS/$APP_NAME"
+test -f "$RESOURCES/models.deepseek.json"
+test -f "$RESOURCES/AppIcon.icns"
+
+echo "构建完成：$APP_DIR ($VERSION, build $BUILD_NUMBER)"
