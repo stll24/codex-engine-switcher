@@ -6,6 +6,8 @@
 
 - 构建同时生成 Apple Silicon `arm64` 与 Intel `x86_64` 可执行文件，并合并为 Universal 2 App。
 - 增加 `package-release.sh`，一条命令完成测试、双架构构建、签名、ZIP 打包和 SHA-256 校验。
+- 增加 GitHub Actions，每次 push 和 Pull Request 都在 macOS 上自动运行核心测试与 Universal 2 构建。
+- 以 `Info.plist` 作为版本号、构建号与可执行文件名的唯一来源，构建和发布脚本不再重复硬编码。
 - README 增加 GitHub Releases 下载、首次打开和每位用户独立配置 API Key 的说明。
 - 最低系统版本保持 macOS 13；无 Developer ID 的公开包继续使用临时签名。
 

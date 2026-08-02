@@ -5,8 +5,10 @@ PROJECT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 BUILD_DIR="$PROJECT_DIR/build"
 APP_DIR="$BUILD_DIR/Codex 双引擎切换器.app"
 RELEASE_DIR="$BUILD_DIR/release"
-VERSION="3.6.0"
+VERSION=$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$PROJECT_DIR/Info.plist")
 ZIP_NAME="Codex-Engine-Switcher-$VERSION-macOS-Universal.zip"
+
+test -n "$VERSION"
 
 sh "$PROJECT_DIR/build.sh"
 
