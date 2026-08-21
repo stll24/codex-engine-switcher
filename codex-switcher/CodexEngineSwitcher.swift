@@ -151,10 +151,6 @@ private final class EngineSwitcherModel: ObservableObject {
     }
 
     func switchTo(_ target: CodexEngine) {
-        guard target.isAvailable else {
-            statusMessage = "DeepSeek 当前尚未开放 V4 Pro 的 Codex 接入，请先使用 V4 Flash。"
-            return
-        }
         if target == activeEngine {
             reopenSelectedProject()
             return
@@ -709,8 +705,6 @@ private struct EngineCard: View {
                 if active {
                     Label("当前", systemImage: "checkmark.circle.fill")
                         .font(.caption.weight(.semibold)).foregroundStyle(.green)
-                } else if !engine.isAvailable {
-                    Text("暂未开放").font(.caption.weight(.semibold)).foregroundStyle(.orange)
                 } else {
                     Text("切换并打开").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
                 }
@@ -746,7 +740,7 @@ private struct EngineSwitcherView: View {
             VStack(spacing: 10) {
                 ForEach(CodexEngine.allCases) { engine in
                     EngineCard(engine: engine, active: model.activeEngine == engine,
-                               disabled: model.isSwitching || !engine.isAvailable) {
+                               disabled: model.isSwitching) {
                         model.switchTo(engine)
                     }
                 }

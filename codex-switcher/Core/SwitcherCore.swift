@@ -32,7 +32,7 @@ enum CodexEngine: String, CaseIterable, Identifiable, Codable {
     }
 
     var provider: String { self == .openAI ? "openai" : "deepseek" }
-    var isAvailable: Bool { self != .deepSeekPro }
+    var isAvailable: Bool { true }
 }
 
 struct EnginePreferences: Codable, Equatable {
