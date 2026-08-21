@@ -34,7 +34,7 @@
 - 通过 bundle ID 定位 ChatGPT / Codex，应用不在 `/Applications` 时也能重新打开。
 - 构建产物明确以 macOS 13.0 为最低部署目标，与 `Info.plist` 保持一致。
 - 操作日志写入 `~/.codex/engine-profiles/switcher.log`，自动脱敏 API Key、限制错误长度并按 1 MB 轮转保留 3 份。
-- DeepSeek 服务端尚未开放 V4 Pro 的 Codex 接入，因此暂时禁用 Pro 按钮。
+- DeepSeek V4 Pro 已于 2026-08-13 正式开放 Codex 接入，三张引擎卡片全部可用。
 
 构建（测试 → 编译 → 复制资源 → 签名 → 校验，一条命令）：
 

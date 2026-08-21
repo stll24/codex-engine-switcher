@@ -2,6 +2,12 @@
 
 本文件记录 Codex 引擎切换器从首个可用桌面版本开始的主要变化。3.0.2–3.4.0 根据归档 App、旧版源码和本地开发记录整理；3.4.1 起同时有完整测试与构建记录。
 
+## 3.7.0（build 15）— 2026-08-21
+
+- DeepSeek V4 Pro 已正式开放 Codex 接入，启用 V4 Pro 切换按钮，移除“暂未开放”禁用状态。
+- 三张引擎卡片（OpenAI/GPT、DeepSeek V4 Flash、DeepSeek V4 Pro）全部可用，V4 Pro 默认模型 `deepseek-v4-pro` 已包含在模型目录中。
+- 更新 README 中 V4 Pro 可用性说明。
+
 ## 3.6.0（build 14）— 2026-08-03
 
 - 构建同时生成 Apple Silicon `arm64` 与 Intel `x86_64` 可执行文件，并合并为 Universal 2 App。
